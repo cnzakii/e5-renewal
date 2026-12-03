@@ -1,14 +1,21 @@
 version: 2
 updates:
+  # Major updates stay as separate pull requests for review.
   - package-ecosystem: gomod
     directory: "/"
     schedule:
       interval: monthly
+    groups:
+      go-minor-patch:
+        update-types: [minor, patch]
 
   - package-ecosystem: bun
     directory: "/frontend"
     schedule:
       interval: monthly
+    groups:
+      frontend-minor-patch:
+        update-types: [minor, patch]
     ignore:
       # Remove when typescript-eslint supports the TypeScript 7 compiler API.
       - dependency-name: typescript
@@ -17,12 +24,20 @@ updates:
       - dependency-name: jsdom
         versions: [">=30.1.0 <30.1.4"]
 
+  # Image updates also need go.mod toolchain or frontend/.bun-version changes.
+  # Only patches are grouped; Go or Bun minor releases stay separate.
   - package-ecosystem: docker
     directory: "/"
     schedule:
       interval: monthly
+    groups:
+      docker-patch:
+        update-types: [patch]
 
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
       interval: monthly
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]

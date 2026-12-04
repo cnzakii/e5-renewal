@@ -33,6 +33,11 @@ updates:
     groups:
       docker-patch:
         update-types: [patch]
+    ignore:
+      # Build on the older supported Go release and take its latest patch.
+      # Move up one line by hand when a new Go minor ships (February/August).
+      - dependency-name: golang
+        update-types: ["version-update:semver-minor"]
 
   - package-ecosystem: github-actions
     directory: "/"

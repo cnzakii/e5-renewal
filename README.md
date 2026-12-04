@@ -233,7 +233,8 @@ Install Go 1.26+, the Bun version pinned in `frontend/.bun-version`, and
 golangci-lint 2.14.0. CI, Docker, and native release packaging use the Go
 toolchain recorded in `go.mod`.
 When updating Go, keep its `toolchain` directive and the pinned Go image in
-`Dockerfile` on the same version.
+`Dockerfile` on the same version. Builds use the latest patch of the older of
+the two supported Go releases.
 
 ```console
 cd frontend && bun install --frozen-lockfile && cd ..

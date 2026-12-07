@@ -29,6 +29,8 @@ func TestPublicURLPaths(t *testing.T) {
 		{"https://e5.example.com/a%0ab", ""},
 		{"https://e5.example.com/e5?", ""},
 		{"https://e5.example.com/e5#", ""},
+		{"https://:443", ""},
+		{"http://:8080/e5", ""},
 	} {
 		t.Run(test.value, func(t *testing.T) {
 			u, err := parsePublicURL(test.value)

@@ -131,6 +131,6 @@ func parsePublicURL(value string) (*url.URL, error) {
 }
 
 func validWebURL(u *url.URL) bool {
-	return u.Host != "" && u.User == nil &&
+	return u.Hostname() != "" && u.User == nil &&
 		(u.Scheme == "https" || u.Scheme == "http")
 }
